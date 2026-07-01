@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "insight-deck/knowledge.schema.json",
+  "type": "object",
+  "required": ["theme", "module_candidates"],
+  "properties": {
+    "theme": { "type": "string" },
+    "module_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "summary"],
+        "properties": {
+          "name": { "type": "string" },
+          "summary": { "type": "string" },
+          "children": { "type": "array" },
+          "source_span": { "type": "string" }
+        }
+      }
+    },
+    "kpis": { "type": "array" },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": { "enum": ["causal", "flow", "hierarchy", "temporal"] },
+          "from": { "type": "string" },
+          "to": { "type": "string" }
+        }
+      }
+    },
+    "timeline": { "type": "array" }
+  }
+}

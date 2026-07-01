@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "insight-deck/deck_plan.schema.json",
+  "type": "object",
+  "required": ["title", "pages"],
+  "properties": {
+    "title": { "type": "string" },
+    "delivery_mode": { "enum": ["structure_only", "prompt_pack", "full_deck"] },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["page_id", "semantic_type", "title", "content_blocks"],
+        "properties": {
+          "page_id": { "type": "string" },
+          "semantic_type": {
+            "enum": ["cover", "toc", "overview", "module", "summary", "qa"]
+          },
+          "title": { "type": "string" },
+          "module_ref": { "type": "string" },
+          "layout_id": { "type": "string" },
+          "content_blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text"],
+              "properties": {
+                "text": { "type": "string" },
+                "emphasis": { "type": "boolean" },
+                "source_span": { "type": "string" }
+              }
+            }
+          },
+          "reading_order": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

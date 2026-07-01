@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "insight-deck/story.schema.json",
+  "type": "object",
+  "required": ["narrative_arc", "pages"],
+  "properties": {
+    "narrative_arc": { "type": "string" },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["page_id", "role", "title"],
+        "properties": {
+          "page_id": { "type": "string" },
+          "role": { "enum": ["cover", "overview", "module", "summary", "qa", "toc"] },
+          "title": { "type": "string" },
+          "module_ref": { "type": "string" },
+          "rationale": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "insight-deck/document.schema.json",
+  "type": "object",
+  "required": ["title", "sections", "source_type"],
+  "properties": {
+    "title": { "type": "string" },
+    "source_type": { "enum": ["pdf", "word", "markdown", "txt", "web", "paste"] },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["heading", "body"],
+        "properties": {
+          "heading": { "type": "string" },
+          "body": { "type": "string" },
+          "source_span": { "type": "string" }
+        }
+      }
+    },
+    "tables": { "type": "array" },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "value", "source_span"],
+        "properties": {
+          "label": { "type": "string" },
+          "value": { "type": "string" },
+          "source_span": { "type": "string" }
+        }
+      }
+    }
+  }
+}

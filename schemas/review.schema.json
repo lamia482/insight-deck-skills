@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "insight-deck/review.schema.json",
+  "type": "object",
+  "required": ["status"],
+  "properties": {
+    "status": { "enum": ["pass", "fail"] },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "severity": { "enum": ["critical", "warning"] },
+          "message": { "type": "string" },
+          "repair_target": {
+            "enum": ["theme", "document", "knowledge", "architecture", "story", "layout", "expand", "visual"]
+          },
+          "page_id": { "type": "string" }
+        }
+      }
+    },
+    "checks": {
+      "type": "object",
+      "properties": {
+        "modules_complete": { "type": "boolean" },
+        "kpi_sourced": { "type": "boolean" },
+        "one_topic_per_page": { "type": "boolean" },
+        "compression_ok": { "type": "boolean" }
+      }
+    }
+  }
+}

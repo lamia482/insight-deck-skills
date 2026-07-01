@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "insight-deck/architecture.schema.json",
+  "type": "object",
+  "required": ["info_tree", "primary_modules"],
+  "properties": {
+    "info_tree": { "type": "object" },
+    "primary_modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "children": { "type": "array" },
+          "emphasis": { "type": "boolean" }
+        }
+      }
+    },
+    "emphasis": { "type": "array", "items": { "type": "string" } },
+    "page_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "module_id": { "type": "string" },
+          "standalone_page": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

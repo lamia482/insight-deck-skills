@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "insight-deck/theme.schema.json",
+  "type": "object",
+  "required": ["theme_id", "gpt_image_style"],
+  "properties": {
+    "theme_id": { "enum": ["consulting", "medical", "government", "research"] },
+    "gpt_image_style": { "type": "string" },
+    "color_tokens": { "type": "object" },
+    "icon_set": { "type": "string" },
+    "layout_preferences": { "type": "array", "items": { "type": "string" } }
+  }
+}

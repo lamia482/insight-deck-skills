@@ -1,0 +1,83 @@
+{
+  "title": "浙大二院医疗AI从数据到临床闭环",
+  "delivery_mode": "full_deck",
+  "pages": [
+    {
+      "page_id": "page_001",
+      "semantic_type": "cover",
+      "title": "浙大二院医疗AI落地",
+      "layout_id": "dashboard",
+      "content_blocks": [
+        {"text": "向鹏 · 人工智能与信息化部", "emphasis": false},
+        {"text": "数字共生云上启航论坛", "emphasis": false}
+      ],
+      "reading_order": ["title", "subtitle"]
+    },
+    {
+      "page_id": "page_002",
+      "semantic_type": "overview",
+      "title": "一张图看懂落地路径",
+      "layout_id": "hub-spoke",
+      "content_blocks": [
+        {"text": "顶层架构：信息化→AI部", "emphasis": false, "source_span": "组织变革"},
+        {"text": "数据资产：知识库+真实世界数据", "emphasis": false, "source_span": "数据资产化"},
+        {"text": "算力：300+ GPU 混合云", "emphasis": false, "source_span": "算力基建"},
+        {"text": "核心：APTS 智能体", "emphasis": true, "source_span": "核心产品 APTS"},
+        {"text": "场景：质控/召回/科研", "emphasis": false},
+        {"text": "理念：AI是电，嵌工作流", "emphasis": false, "source_span": "落地理念"}
+      ],
+      "reading_order": ["title", "center", "module_a", "module_b", "module_c"]
+    },
+    {
+      "page_id": "page_003",
+      "semantic_type": "module",
+      "title": "顶层架构",
+      "module_ref": "mod_arch",
+      "layout_id": "layer-architecture",
+      "content_blocks": [
+        {"text": "信息科→AI与信息化部", "emphasis": true, "source_span": "组织变革"},
+        {"text": "摒弃烟囱式建设", "emphasis": false},
+        {"text": "统一AI框架层", "emphasis": false}
+      ],
+      "reading_order": ["title", "layer1", "layer2"]
+    },
+    {
+      "page_id": "page_004",
+      "semantic_type": "module",
+      "title": "APTS智能体",
+      "module_ref": "mod_apts",
+      "layout_id": "hub-spoke",
+      "content_blocks": [
+        {"text": "全链路读HIS/EMR", "emphasis": false, "source_span": "核心产品 APTS"},
+        {"text": "长短期记忆+CoT", "emphasis": false},
+        {"text": "一次接口多场景", "emphasis": true}
+      ],
+      "reading_order": ["title", "center", "spoke1", "spoke2", "spoke3"]
+    },
+    {
+      "page_id": "page_005",
+      "semantic_type": "module",
+      "title": "临床成效",
+      "module_ref": "mod_clinical",
+      "layout_id": "dashboard",
+      "content_blocks": [
+        {"text": "房颤D2T：149天→9天", "emphasis": true, "source_span": "专科与科研赋能"},
+        {"text": "GCP入组显著提速", "emphasis": false},
+        {"text": "病历质控自然语言化", "emphasis": false, "source_span": "病历质控"}
+      ],
+      "reading_order": ["title", "metric1", "metric2", "metric3"]
+    },
+    {
+      "page_id": "page_006",
+      "semantic_type": "summary",
+      "title": "落地理念",
+      "layout_id": "pipeline",
+      "content_blocks": [
+        {"text": "AI不是聊天框，是电", "emphasis": true, "source_span": "落地理念"},
+        {"text": "嵌入工作流·无感使用", "emphasis": false},
+        {"text": "数据飞轮持续增值", "emphasis": false}
+      ],
+      "reading_order": ["title", "step1", "step2", "step3"]
+    }
+  ]
+}

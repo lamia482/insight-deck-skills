@@ -1,0 +1,51 @@
+name: insight-deck
+version: 0.1.0
+description: >
+  Document-to-infographic deck pipeline. Orchestrates 9 internal workers,
+  outputs slides_plan for gpt-image2-ppt, default delivery_mode is full_deck.
+
+always_load:
+  - knowledge/compression-rules.md
+  - schemas/deck_plan.schema.json
+
+on_demand:
+  - condition: layout selection or expand
+    path: knowledge/layouts.md
+  - condition: visual rendering or theme colors
+    path: knowledge/colors.md
+  - condition: icon mapping
+    path: knowledge/icons.md
+  - condition: theme or industry style
+    path: knowledge/themes.md
+  - condition: gpt-image2-ppt handoff or adapter
+    path: knowledge/gpt-image2-ppt-adapter.md
+
+axes:
+  delivery_mode:
+    values: [structure_only, prompt_pack, full_deck]
+    default: full_deck
+  theme:
+    values: [consulting, medical, government, research]
+    default: consulting
+
+workers:
+  - theme
+  - document
+  - knowledge
+  - architecture
+  - story
+  - layout
+  - expand
+  - visual
+  - review
+
+worker_paths:
+  theme: workers/theme/SKILL.md
+  document: workers/document/SKILL.md
+  knowledge: workers/knowledge/SKILL.md
+  architecture: workers/architecture/SKILL.md
+  story: workers/story/SKILL.md
+  layout: workers/layout/SKILL.md
+  expand: workers/expand/SKILL.md
+  visual: workers/visual/SKILL.md
+  review: workers/review/SKILL.md
